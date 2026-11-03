@@ -70,8 +70,8 @@ return {
                 ["<CR>"] = { "accept", "fallback" },
                 ["<Tab>"] = { "select_next", "fallback" },
                 ["<S-Tab>"] = { "select_prev", "fallback" },
-                ["<C-n>"] = { "select_next", "fallback" },
-                ["<C-p>"] = { "select_prev", "fallback" },
+                ["<C-n>"] = { "scroll_documentation_down", "fallback" },
+                ["<C-b>"] = { "scroll_documentation_up", "fallback" },
                 -- без fallback, інакше <C-Space> = <C-@> і вставляє останній набраний текст
                 ["<C-Space>"] = { "show" },
                 ["<C-e>"] = { "hide", "fallback" },
@@ -81,7 +81,13 @@ return {
             completion = {
                 -- перший пункт виділений, але текст не вставляється, поки не натиснеш <CR>
                 list = { selection = { preselect = true, auto_insert = false } },
-                documentation = { auto_show = true, auto_show_delay_ms = 200 },
+                documentation = {
+                    auto_show = true,
+                    auto_show_delay_ms = 200,
+                    window = {
+                        border = "rounded",
+                    },
+                },
             },
             -- підказка аргументів функції, як у pycharm/vscode
             signature = { enabled = true },
